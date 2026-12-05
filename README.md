@@ -5,6 +5,16 @@
 <p align="center"><b>Case page: <a href="https://researchtothepeople.notion.site/john">researchtothepeople.notion.site/john</a></b><br>
 An <a href="https://aidogood.github.io/AIdoGood/project.html#undiagnosed-1">AIdoGood</a> project with <a href="https://researchtothepeople.notion.site/john">Research to the People</a> and <a href="https://www.sundai.club/events/boston/sundai-hack-152-solving-john-s-undiagnosed-medical-case">Sundai Club</a></p>
 
+## Links
+
+- [John's case page](https://researchtothepeople.notion.site/john) (Research to the People)
+- [Sundai Hack 152](https://www.sundai.club/events/boston/sundai-hack-152-solving-john-s-undiagnosed-medical-case), December 6, 2026
+- [2019 hackathon code](https://github.com/patient-hackathons/Undiagnosed-1)
+- [2019 event listing](https://www.meetup.com/silicon-valley-artificial-intelligence/events/261312637)
+- [DNAnexus write-up](https://blog.dnanexus.com/2019-07-12-dnanexus-detectives)
+- [Toronto team's page](https://hlml-toronto.github.io/projects/undiagnosed)
+- [Project page on AIdoGood](https://aidogood.github.io/AIdoGood/project.html#undiagnosed-1)
+
 ## About John
 
 John is 41. He has Ehlers-Danlos syndrome and possibly other conditions that have never been diagnosed. Since infancy he has had severe stomach and digestive problems and has struggled to gain weight. As an adult he lives with chronic pain, muscle weakness, joint problems and fatigue. His own [case page](https://researchtothepeople.notion.site/john) has the full introduction.
