@@ -10,7 +10,6 @@ An <a href="https://aidogood.github.io/AIdoGood/project.html#undiagnosed-1">AIdo
 - [John's case page](https://researchtothepeople.notion.site/john) (Research to the People)
 - [Sundai Hack 152](https://www.sundai.club/events/boston/sundai-hack-152-solving-john-s-undiagnosed-medical-case), December 6, 2026
 - [2019 hackathon code](https://github.com/patient-hackathons/Undiagnosed-1)
-- [2019 event listing](https://www.meetup.com/silicon-valley-artificial-intelligence/events/261312637)
 - [DNAnexus write-up](https://blog.dnanexus.com/2019-07-12-dnanexus-detectives)
 - [Toronto team's page](https://hlml-toronto.github.io/projects/undiagnosed)
 - [Project page on AIdoGood](https://aidogood.github.io/AIdoGood/project.html#undiagnosed-1)
@@ -40,7 +39,7 @@ The strongest contributions may become part of a research publication. Hack team
 
 ## Previous work: the 2019 Undiagnosed-1 hackathon
 
-In June 2019, a dozen teams at the SV.AI [Undiagnosed-1 hackathon](https://www.meetup.com/silicon-valley-artificial-intelligence/events/261312637) analyzed John's genome and records. Their code and write-ups are in [patient-hackathons/Undiagnosed-1](https://github.com/patient-hackathons/Undiagnosed-1). Read more in the [DNAnexus write-up](https://blog.dnanexus.com/2019-07-12-dnanexus-detectives) and on the [Toronto team's page](https://hlml-toronto.github.io/projects/undiagnosed).
+In June 2019, a dozen teams at the SV.AI Undiagnosed-1 hackathon analyzed John's genome and records. Their code and write-ups are in [patient-hackathons/Undiagnosed-1](https://github.com/patient-hackathons/Undiagnosed-1). Read more in the [DNAnexus write-up](https://blog.dnanexus.com/2019-07-12-dnanexus-detectives) and on the [Toronto team's page](https://hlml-toronto.github.io/projects/undiagnosed).
 
 | Team | Write-up and code | Slides |
 | --- | --- | --- |
