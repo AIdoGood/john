@@ -1,0 +1,20 @@
+name: john-sundai152
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - requests
+  - pandas
+  - jupyter
+  - nbconvert
+  - r-base
+  # Task 3 (T2T assembly)
+  - minimap2      # includes paftools.js
+  - k8            # JavaScript runtime paftools.js needs
+  - samtools
+  - bcftools
+  - htslib        # tabix, bgzip
+  - dipcall       # optional but preferred for diploid assemblies
+  - svim-asm
+  - truvari       # optional: compare SVs with 2019 calls

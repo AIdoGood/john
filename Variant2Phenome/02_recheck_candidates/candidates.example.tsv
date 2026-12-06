@@ -1,0 +1,4 @@
+# Copy to candidates.tsv (git-ignored) and list the variants to re-check, one per line.
+# id: rsID, HGVS (e.g. NM_000518.5:c.20A>T) or chrom-pos-ref-alt. Use --build GRCh37 for GRCh37/hg19 coordinates.
+id	gene	team	claim_2019
+rs334	HBB	example	format example only (well-known public variant, unrelated to any patient)
