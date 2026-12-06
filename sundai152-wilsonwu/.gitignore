@@ -1,0 +1,11 @@
+# Outputs and inputs derived from John's data must never be committed.
+out/
+data/
+*.vcf
+*.vcf.gz
+*.bed
+*.tbi
+*.fa
+*.fa.gz
+genes.json
+__pycache__/
