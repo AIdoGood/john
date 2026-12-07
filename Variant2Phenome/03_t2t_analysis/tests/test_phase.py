@@ -63,6 +63,28 @@ def test_homozygous_not_paired():
     assert c["a"]["zygosity"] == "homozygous" and pairs == [], (c["a"], pairs)
 
 
+def test_same_position_both_orders():
+    # two candidates at one multi-allelic site (unphased 1/2): both must be found whatever the row order
+    rec = [(100, "A", "C,T", "1/2")]
+    for order in ([("cC", 100, "A", "C"), ("cT", 100, "A", "T")], [("cT", 100, "A", "T"), ("cC", 100, "A", "C")]):
+        _, c = run(rec, order)
+        assert c["cC"]["found"] and c["cC"]["allele_match"], c["cC"]
+        assert c["cT"]["found"] and c["cT"]["allele_match"], c["cT"]
+
+
+def test_split_records_same_position():
+    # split (normalized) VCF: two records at one position; the matching record must not be overwritten
+    for recs in ([(100, "A", "C", "1|0"), (100, "A", "T", "0|1")], [(100, "A", "T", "0|1"), (100, "A", "C", "1|0")]):
+        _, c = run(recs, [("cC", 100, "A", "C"), ("cT", 100, "A", "T")])
+        assert c["cC"]["allele_match"] and c["cC"]["haplotypes"] == "1", c["cC"]
+        assert c["cT"]["allele_match"] and c["cT"]["haplotypes"] == "2", c["cT"]
+
+
+def test_single_candidate_unchanged():
+    _, c = run([(100, "A", "C,T", "1/2")], [("cC", 100, "A", "C")])
+    assert c["cC"]["found"] and c["cC"]["allele_match"] and c["cC"]["zygosity"] == "see GT", c["cC"]
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

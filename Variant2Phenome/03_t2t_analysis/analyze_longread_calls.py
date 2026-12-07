@@ -135,7 +135,10 @@ def main():
                 continue
             g, lab, c, pos, ref, alt, src = line.rstrip("\n").split("\t")[:7]
             cands.append(dict(gene=g, label=lab, chrom=c, pos=int(pos), ref=ref, alt=alt, source=src))
-    want = {(x["chrom"], x["pos"]): x for x in cands}
+    # several candidates can share a position (e.g. two ALT alleles), so keep a list per (chrom, pos)
+    want = defaultdict(list)
+    for x in cands:
+        want[(x["chrom"], x["pos"])].append(x)
 
     # ---- 1 + 2: one pass over the small-variant VCF
     st = Counter()
@@ -161,10 +164,10 @@ def main():
                 st["het"] += 1
             if bed.contains(c, pos - 1):
                 st["in_confident"] += 1
-            k = (c, pos)
-            if k in want:
-                x = want[k]
-                ups = [y.upper() for y in alts]
+            ups = [y.upper() for y in alts]
+            for x in want.get((c, pos), ()):
+                if x.get("allele_match"):
+                    continue  # already matched by an earlier record at this position (split multi-allelic VCF)
                 match = ref.upper() == x["ref"].upper() and x["alt"].upper() in ups
                 # 1-based index of the requested ALT in this record, so phase follows that allele only
                 idx = (ups.index(x["alt"].upper()) + 1) if match else None
