@@ -1,0 +1,8 @@
+# Example lexicon: copy to lexicon.tsv (git-ignored) and add your terms. Columns are tab-separated.
+# Validate with: python validate_hpo.py hp.obo --lexicon lexicon.tsv
+hpo_id	label	regex
+HP:0001250	Seizure	seizures?|convulsions?
+HP:0001945	Fever	fever|febrile|pyrexia
+HP:0012735	Cough	cough
+HP:0000988	Skin rash	\brash
+HP:0002315	Headache	headache

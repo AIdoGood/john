@@ -4,7 +4,8 @@ Check every HPO ID and label in hpo_terms.tsv (or the built-in lexicon) against 
 ontology file, so no ID reaches a report unverified.
 
   Download hp.obo from https://github.com/obophenotype/human-phenotype-ontology/releases
-  python validate_hpo.py hp.obo                         # checks hpo_extract.LEXICON
+  python validate_hpo.py hp.obo                         # checks the built-in example terms
+  python validate_hpo.py hp.obo --lexicon lexicon.tsv   # checks your private lexicon
   python validate_hpo.py hp.obo --terms hpo_terms.tsv   # checks an output table
 
 Reports: OK, LABEL MISMATCH (ID exists, name differs; shows the official name and synonyms),
@@ -43,14 +44,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("obo")
     ap.add_argument("--terms", help="hpo_terms.tsv from hpo_extract.py")
+    ap.add_argument("--lexicon", help="lexicon TSV to check (hpo_id, label, regex)")
     ap.add_argument("--out", help="write results as TSV (hpo_id, our_label, status, official_name)")
     a = ap.parse_args()
     terms = load_obo(a.obo)
     if a.terms:
         pairs = [(r["hpo_id"], r["label"]) for r in csv.DictReader(open(a.terms), delimiter="\t")]
+    elif a.lexicon:
+        from hpo_extract import load_lexicon
+        pairs = [(i, l) for i, l, _ in load_lexicon(a.lexicon)]
     else:
-        from hpo_extract import LEXICON
-        pairs = [(i, l) for i, l, _, _ in LEXICON]
+        from hpo_extract import EXAMPLE_LEXICON
+        pairs = [(i, l) for i, l, _ in EXAMPLE_LEXICON]
     bad, rows = 0, []
     for hid, label in pairs:
         if not hid:
