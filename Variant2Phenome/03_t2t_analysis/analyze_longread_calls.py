@@ -135,7 +135,10 @@ def main():
                 continue
             g, lab, c, pos, ref, alt, src = line.rstrip("\n").split("\t")[:7]
             cands.append(dict(gene=g, label=lab, chrom=c, pos=int(pos), ref=ref, alt=alt, source=src))
-    want = {(x["chrom"], x["pos"]): x for x in cands}
+    # several candidates can share a position (e.g. two ALT alleles), so keep a list per (chrom, pos)
+    want = defaultdict(list)
+    for x in cands:
+        want[(x["chrom"], x["pos"])].append(x)
 
     # ---- 1 + 2: one pass over the small-variant VCF
     st = Counter()
@@ -161,21 +164,28 @@ def main():
                 st["het"] += 1
             if bed.contains(c, pos - 1):
                 st["in_confident"] += 1
-            k = (c, pos)
-            if k in want:
-                x = want[k]
-                match = ref.upper() == x["ref"].upper() and x["alt"].upper() in [y.upper() for y in alts]
-                x.update(found=True, vcf_ref=ref, vcf_alt=alt, gt=gt, filter=filt, allele_match=match)
+            ups = [y.upper() for y in alts]
+            for x in want.get((c, pos), ()):
+                if x.get("allele_match"):
+                    continue  # already matched by an earlier record at this position (split multi-allelic VCF)
+                match = ref.upper() == x["ref"].upper() and x["alt"].upper() in ups
+                # 1-based index of the requested ALT in this record, so phase follows that allele only
+                idx = (ups.index(x["alt"].upper()) + 1) if match else None
+                x.update(found=True, vcf_ref=ref, vcf_alt=alt, gt=gt, filter=filt, allele_match=match, alt_index=idx)
     res["small_variants"] = dict(st)
 
     for x in cands:
         x.setdefault("found", False)
         x["confident_region"] = bed.contains(x["chrom"], x["pos"] - 1)
         gt = x.get("gt", "")
-        if x["found"] and "|" in gt:
-            h = gt.split("|")
-            x["haplotypes"] = ",".join(str(i + 1) for i, al in enumerate(h) if al not in ("0", "."))
-            x["zygosity"] = "homozygous" if h[0] == h[1] and h[0] not in ("0", ".") else "heterozygous"
+        if x["found"] and not x.get("allele_match"):
+            # a record exists at this position, but not with the requested REF/ALT
+            x["haplotypes"], x["zygosity"] = "", "allele not found (different allele at this site)"
+        elif x["found"] and "|" in gt:
+            k = str(x["alt_index"])
+            carriers = [i + 1 for i, al in enumerate(gt.split("|")) if al == k]
+            x["haplotypes"] = ",".join(map(str, carriers))
+            x["zygosity"] = {2: "homozygous", 1: "heterozygous"}.get(len(carriers), "absent (requested allele not in GT)")
         elif x["found"]:
             x["haplotypes"], x["zygosity"] = "unphased", "see GT"
         else:
@@ -184,7 +194,8 @@ def main():
     phase_pairs = []
     by_gene = defaultdict(list)
     for x in cands:
-        if x["found"] and x["zygosity"] == "heterozygous":
+        # pair only candidates whose exact allele was found on exactly one phased haplotype
+        if x["found"] and x.get("allele_match") and x["zygosity"] == "heterozygous" and x["haplotypes"] in ("1", "2"):
             by_gene[x["gene"]].append(x)
     for g, xs in by_gene.items():
         for i in range(len(xs)):
@@ -259,7 +270,7 @@ def main():
 
     (a.out / "longread_summary.json").write_text(json.dumps(res, indent=1))
     with open(a.out / "candidate_check.tsv", "w") as fh:
-        cols = ["gene", "label", "chrom", "pos", "ref", "alt", "found", "allele_match", "gt", "zygosity",
+        cols = ["gene", "label", "chrom", "pos", "ref", "alt", "found", "allele_match", "alt_index", "gt", "zygosity",
                 "haplotypes", "confident_region", "source"]
         fh.write("\t".join(cols) + "\n")
         for x in cands:
