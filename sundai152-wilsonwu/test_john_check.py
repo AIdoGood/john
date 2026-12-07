@@ -128,3 +128,13 @@ def test_end_to_end(tmp_path):
     assert "Private." in report and "\u2014" not in report
     with pytest.raises(SystemExit):
         jc.main(args + ["--out", str(out)])
+
+
+def test_stars_follow_clinvar_review_status():
+    assert jc.stars("practice_guideline") == 4
+    assert jc.stars("reviewed_by_expert_panel") == 3
+    assert jc.stars("criteria_provided,_multiple_submitters,_no_conflicts") == 2
+    assert jc.stars("criteria_provided,_conflicting_classifications") == 1
+    assert jc.stars("criteria_provided,_single_submitter") == 1
+    assert jc.stars("no_assertion_criteria_provided") == 0
+    assert jc.stars("no_classification_provided") == 0

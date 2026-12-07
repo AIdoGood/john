@@ -181,7 +181,8 @@ def stars(status: str) -> int:
         return 3
     if "multiple_submitters" in s and "no_conflicts" in s:
         return 2
-    return 1 if "criteria_provided" in s else 0
+    # "no_assertion_criteria_provided" also contains "criteria_provided" but is zero stars
+    return 1 if s.startswith("criteria_provided") else 0
 
 
 def conditions(clndn: str) -> list:
