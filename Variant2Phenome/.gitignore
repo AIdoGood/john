@@ -1,0 +1,25 @@
+# NEVER commit John's data or results derived from it (see repo README).
+results/
+data/
+*.vcf
+*.vcf.gz
+*.vcf.gz.tbi
+*.bcf
+*.bam
+*.bai
+*.cram
+*.crai
+*.fa
+*.fasta
+*.fa.gz
+*.fasta.gz
+*.fai
+*.paf
+*.paf.gz
+*.bed
+!**/example*.bed
+candidates.tsv
+config.sh
+Undiagnosed-1/
+__pycache__/
+.ipynb_checkpoints/
