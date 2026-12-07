@@ -41,8 +41,10 @@ echo "== C. OCR + HPO terms"
 bash "$CODE/04_phenotype/ocr_records.sh" "$RECORDS" "$PRIVATE/ocr_records"
 bash "$CODE/04_phenotype/ocr_records.sh" "$SUMMARY" "$PRIVATE/ocr_summary"
 PT=${PAGE_TYPES:-}   # set PAGE_TYPES privately, e.g. "1-2:patient-written,30-60:lab" (layout of your own records)
-python "$CODE/04_phenotype/hpo_extract.py" "$PRIVATE/ocr_records/txt" --doc "records" --page-types "$PT" --out "$PRIVATE/hpo_records"
-python "$CODE/04_phenotype/hpo_extract.py" "$PRIVATE/ocr_summary/txt" --doc "summary" --page-types "1-4:patient-written" --out "$PRIVATE/hpo_summary"
+LEX=${LEXICON:-$PRIVATE/hpo_lexicon.tsv}   # private, case-tuned term list; examples are used if missing
+LEXARG=(); [[ -s "$LEX" ]] && LEXARG=(--lexicon "$LEX")
+python "$CODE/04_phenotype/hpo_extract.py" "$PRIVATE/ocr_records/txt" "${LEXARG[@]}" --doc "records" --page-types "$PT" --out "$PRIVATE/hpo_records"
+python "$CODE/04_phenotype/hpo_extract.py" "$PRIVATE/ocr_summary/txt" "${LEXARG[@]}" --doc "summary" --page-types "1-4:patient-written" --out "$PRIVATE/hpo_summary"
 if [[ -s "$OBO" ]]; then
   (cd "$CODE/04_phenotype" && python validate_hpo.py "$OBO" --terms "$PRIVATE/hpo_records/hpo_terms.tsv" --out "$PRIVATE/hpo_records/hpo_validation.tsv") || true
 else

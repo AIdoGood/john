@@ -104,6 +104,10 @@ python 04_phenotype/hpo_extract.py results/ocr/txt --doc "records" \
 python 04_phenotype/validate_hpo.py hp.obo --terms results/hpo/hpo_terms.tsv
 ```
 
+The term list (HPO ID, name, regex) is read from `04_phenotype/lexicon.tsv`, which is git-ignored, or from
+`--lexicon`. A lexicon tuned on a patient's records describes that patient's phenotype, so keep it private;
+`lexicon.example.tsv` shows the format with five generic terms, which are also used when no lexicon is given.
+
 Each mention keeps its page and sentence, with flags for negation, family history (excluded),
 descriptions of other patients or diseases (excluded), historical and uncertain wording, and
 the source type. Every lexicon ID is marked web-verified or unverified; run `validate_hpo.py`

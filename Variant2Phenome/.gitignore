@@ -23,3 +23,8 @@ config.sh
 Undiagnosed-1/
 __pycache__/
 .ipynb_checkpoints/
+
+# case-specific phenotype lexicons
+lexicon.tsv
+*_lexicon.tsv
+*.lexicon.tsv
