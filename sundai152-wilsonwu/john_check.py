@@ -465,16 +465,21 @@ def locate(pos: int, rccx: dict) -> str:
 
 def classify_module_sv(sv: dict, rccx: dict) -> str:
     left, right = locate(sv["pos"], rccx), locate(sv["end"], rccx)
+    # A fusion call needs the breakpoint strictly inside the named gene, not merely
+    # adjacent to it: locate() also returns "between X and Y" for a breakpoint that
+    # falls short of or past a gene, and "X" in that string still matches X.
+    at_start = {s for s, g in rccx.items() if g.start <= sv["pos"] <= g.end}
+    at_end = {s for s, g in rccx.items() if g.start <= sv["end"] <= g.end}
     if sv["type"] in ("INS", "DUP"):
         return f"about {sv['size'] / 1000:.1f} kb gained at {left}: possibly an extra RCCX module"
     if sv["type"] != "DEL":
         return f"{sv['type']} from {left} to {right}"
-    if "TNXA" in left and "TNXB" in right:
+    if "TNXA" in at_start and "TNXB" in at_end:
         return ("TNXA/TNXB fusion: the deletion removes C4B and CYP21A2, and TNXB's 3' end now comes from the "
                 "TNXA pseudogene")
-    if "CYP21A1P" in left and "CYP21A2" in right:
+    if "CYP21A1P" in at_start and "CYP21A2" in at_end:
         return "CYP21A1P/CYP21A2 fusion: removes C4B; CYP21A2 becomes a pseudogene fusion; TNXB intact"
-    if "C4A" in left and "C4B" in right:
+    if "C4A" in at_start and "C4B" in at_end:
         return "one RCCX module fewer, with a C4A/C4B hybrid; CYP21A2 and TNXB intact"
     return f"deletion from {left} to {right}"
 
