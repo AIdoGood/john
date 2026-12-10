@@ -341,7 +341,7 @@ def process(cand):
             row = {
                 **cand,
                 "rsid": rsid or "",
-                "grch38": f"{chrom}-{pos}-{ref}-{alt}",  # coordinates in --build (GRCh37 rows are GRCh37)
+                "coords": f"{chrom}-{pos}-{ref}-{alt}",  # coordinates in --build (see build column)
                 "gene": tx.get("gene_symbol", cand.get("gene", "")),
                 "transcript": tx.get("transcript_id", ""),
                 "transcript_basis": basis,
