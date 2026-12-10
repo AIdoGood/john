@@ -91,6 +91,17 @@ def test_shifted_indels_match_only_when_the_same_sequence_is_nearby():
     assert jc.indel_signature(10, "ACGT", "AGGT") is None
 
 
+def test_module_sv_fusion_requires_the_breakpoint_inside_the_named_gene():
+    rccx = {s: jc.Gene(s, GENES[s]) for s in ("C4A", "CYP21A1P", "TNXA", "C4B", "CYP21A2", "TNXB")}
+    # Starts between CYP21A1P (ends 23000) and TNXA (starts 23500), so TNXA itself is also
+    # deleted, not just bridged; this is not the TNXA/TNXB fusion pattern.
+    between = {"pos": 23200, "end": 60000, "type": "DEL", "size": 36800}
+    assert not jc.classify_module_sv(between, rccx).startswith("TNXA/TNXB fusion")
+    # Starts inside TNXA and ends inside TNXB: the genuine fusion pattern.
+    inside = {"pos": 24000, "end": 60000, "type": "DEL", "size": 36000}
+    assert jc.classify_module_sv(inside, rccx).startswith("TNXA/TNXB fusion")
+
+
 def test_end_to_end(tmp_path):
     args = _fixture(tmp_path)
     out = tmp_path / "check-1"
