@@ -104,7 +104,8 @@ def main():
 
     genes = read_bed(a.genes, 3)
     gene_set = {}
-    with open(a.genes) as fh:
+    op = gzip.open if str(a.genes).endswith(".gz") else open
+    with op(a.genes, "rt") as fh:
         for l in fh:
             if not l.startswith("#") and l.strip():
                 p = l.split("\t"); gene_set[p[3]] = p[4].strip() if len(p) > 4 else ""
