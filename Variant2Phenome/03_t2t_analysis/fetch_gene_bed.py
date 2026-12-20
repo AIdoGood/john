@@ -21,7 +21,7 @@ GENES = {
             "FKBP14", "B4GALT7", "B3GALT6", "SLC39A13", "CHST14", "DSE", "ZNF469", "PRDM5",
             "C1R", "C1S", "COL12A1", "AEBP1"],
     "candidates": ["ALDOB", "TYMP", "SDHA", "MUC13", "TREH", "A4GNT"],
-    "hard": ["CYP21A2", "C4A", "C4B", "STK19", "SMN1", "SMN2", "PMS2", "GBA1", "HBA1", "HBA2",
+    "hard": ["CYP21A2", "C4A", "C4B", "STK19", "TNXB", "SMN1", "SMN2", "PMS2", "GBA1", "HBA1", "HBA2",
              "NEB", "TTN", "STRC", "CFH", "CFHR1", "IKBKG", "OPN1LW", "OPN1MW"],
 }
 
