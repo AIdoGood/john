@@ -10,12 +10,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch_gene_bed
-
-RCCX_GENES = {"C4A", "C4B", "STK19", "CYP21A2", "TNXB"}
+import rccx_check
 
 
 def test_hard_set_covers_every_rccx_gene():
-    missing = RCCX_GENES - set(fetch_gene_bed.GENES["hard"])
+    missing = rccx_check.RCCX_GENES - set(fetch_gene_bed.GENES["hard"])
     assert not missing, (
         f"'hard' gene set is missing {missing}: a --sets hard run would "
         "silently drop them from the RCCX window rccx_check.py builds"
